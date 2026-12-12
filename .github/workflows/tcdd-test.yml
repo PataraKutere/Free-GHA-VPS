@@ -1,0 +1,25 @@
+
+name: TCDD Connection Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test official TCDD website
+        run: |
+          echo "=== TCDD website ==="
+          curl -L -sS -o /tmp/tcdd.html \
+            -w "HTTP: %{http_code}\nIP: %{remote_ip}\nTime: %{time_total}s\n" \
+            --max-time 25 \
+            https://ebilet.tcddtasimacilik.gov.tr/trenim-nerede
+
+          echo "=== TCDD API host ==="
+          curl -sS -o /dev/null \
+            -w "HTTP: %{http_code}\nIP: %{remote_ip}\nTime: %{time_total}s\n" \
+            --max-time 25 \
+            https://web-api-prod-ytp.tcddtasimacilik.gov.tr/
+
+          echo "=== Test completed ==="
